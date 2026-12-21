@@ -1,0 +1,106 @@
+name: Sheer Health SEO preview
+
+on:
+  push:
+    branches:
+      - seo/physician-credentials-local-bengaluru
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sheer-health-seo-review
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository_id == '1363873962' && github.ref == 'refs/heads/seo/physician-credentials-local-bengaluru'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify generated SEO assets and routes
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const {hosting} = JSON.parse(fs.readFileSync('firebase.json', 'utf8'));
+          assert.equal(hosting.public,'build');
+          for (const path of ['index.html','sitemap.xml','robots.txt']) assert(fs.existsSync('build/'+path), path);
+          for (const rule of hosting.rewrites ?? []) {
+            if(rule.destination) assert(fs.existsSync('build'+rule.destination), rule.destination);
+          }
+          const sitemap = fs.readFileSync('build/sitemap.xml','utf8');
+          assert(sitemap.includes('https://sheerhealth.in/OurDoctors'));
+          assert(sitemap.includes('https://sheerhealth.in/medicalservices'));
+          console.log('SEO route and build artifact checks passed.');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sheer-health-preview-build
+          path: build
+          if-no-files-found: error
+          retention-days: 3
+
+  deploy-preview:
+    needs: build
+    if: github.repository_id == '1363873962' && github.ref == 'refs/heads/seo/physician-credentials-local-bengaluru'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: sheer-health-preview-build
+          path: build
+      - name: Install pinned Firebase CLI
+        run: npm install --global firebase-tools@16.0.1
+      - name: Prepare preview-only configuration
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const {hosting}=JSON.parse(fs.readFileSync('firebase.json','utf8'));
+          assert.equal(hosting.public,'build');
+          assert(!Array.isArray(hosting), 'Expected a single hosting site');
+          // Do not invoke production callable/SSR functions from preview URLs.
+          // This also keeps blogs on the preview SPA rather than the live shell.
+          const preview = {...hosting,
+            rewrites:(hosting.rewrites ?? []).map(r=>r.function || r.run ? {source:r.source,destination:'/index.html'} : r),
+            headers:[...(hosting.headers ?? []),{source:'**',headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}]}]
+          };
+          fs.writeFileSync('firebase.preview.json',JSON.stringify({hosting:preview},null,2));
+          NODE
+      - name: Authenticate using short-lived GitHub identity
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: sheer-health
+          workload_identity_provider: projects/172612524559/locations/global/workloadIdentityPools/sheer-gh-preview-oidc/providers/github-seo-preview
+          service_account: sheer-preview-deployer@sheer-health.iam.gserviceaccount.com
+          create_credentials_file: true
+          export_environment_variables: true
+      - name: Deploy SEO review channel only
+        shell: bash
+        run: |
+          set -euo pipefail
+          firebase hosting:channel:deploy seo-review --project sheer-health --config firebase.preview.json --expires 7d --no-authorized-domains --non-interactive | tee preview-deploy.log
+          preview_url="$(grep -Eo 'https://sheer-health--seo-review-[a-z0-9-]+\.web\.app' preview-deploy.log | head -n 1 || true)"
+          if [[ -n "$preview_url" ]]; then
+            printf '### Preview deployment complete\n\n[Review Sheer Health](%s)\n' "$preview_url" >> "$GITHUB_STEP_SUMMARY"
+          fi

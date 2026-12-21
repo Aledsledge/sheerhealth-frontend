@@ -8,6 +8,7 @@ import { onAuthStateChanged, signOut } from 'firebase/auth';
 import useAdmin from '../utils/hooks';
 import { auth } from '../firebase';
 import SmoothScroll from '../components/SmoothScroll/SmoothScroll';
+import RouteSeo from '../seo/RouteSeo';
 
 const Layout = () => {
   const [active] = useState('CBlog');
@@ -35,6 +36,7 @@ const Layout = () => {
 
   return (
     <SmoothScroll>
+      <RouteSeo />
       <Header active={active} user={user} logout={logout} isAdmin={isAdmin} /> {/* Pass logout and isAdmin as props to Header */}
       <ScrollToTop />
       <AuthProvider value={{ currentUser: user, isAdmin, isAuthenticated, isAdminLoading, timeActive: false, setTimeActive: () => {} }}>

@@ -9,11 +9,9 @@ const Location = () => {
       {/* Contact Information and Map Card */}
       <div className="w-full max-w-md bg-white rounded-lg shadow-lg p-6">
         <div className="mb-6">
-          <h2 className="text-2xl font-semibold mb-4"> Address</h2>
+          <h2 className="text-2xl font-semibold mb-4">Sheer Health Clinic, RT Nagar</h2>
           <p className="text-gray-600 mb-2">
-          6-12 1st Cross DV block ,
-            <br />
-            rt nagar Bengaluru 560032 , Karnataka
+          6-12, 1st Cross Rd, Kauser Nagar, Akamma Block, RT Nagar, Bengaluru, Karnataka 560032
           </p>
           <p className="text-gray-600 mb-2">Phone:  +91 8050863265</p>
           <p className="text-gray-600 mb-2">Email: sheerhealthh@gmail.com</p>

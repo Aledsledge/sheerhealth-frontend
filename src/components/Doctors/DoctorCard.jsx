@@ -1,47 +1,38 @@
-import starIcon from '../../assets/images/Star.png';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { BsArrowRight } from 'react-icons/bs';
 
 const DoctorCard = ({ doctor }) => {
-  const { name, avgRating, totalRating, photo, specialty, totalPatients, hospital } = doctor;
+  const { name, qualifications, photo, role, bio, links, slug } = doctor;
+  const { pathname } = useLocation();
+  const isProfile = pathname.toLowerCase() === '/ourdoctors';
 
   return (
-    <div className="p-3 lg:p-5 bg-white items-center justify-center shadow-md rounded-lg">
-      <div>
-        <img src={photo} className="w-full rounded-lg" alt="" />
-      </div>
+    <article id={slug} className="p-3 lg:p-5 bg-white items-center justify-center shadow-md rounded-lg scroll-mt-28">
+      <img src={photo} className="w-full rounded-lg" alt={name + ' — Sheer Health co-founder'} loading="lazy" />
       <h2 className="text-[18px] lg:text-[26px] font-semibold text-headingColor mt-3 lg:mt-5">
         {name}
       </h2>
-      <div className="mt-2 lg:mt-4 flex items-center justify-between">
-        <span className="bg-[#CCF0F3] text-irisBlueColor py-1 px-2 lg:py-2 lg:px-6 text-[12px] lg:text-[16px] font-semibold rounded">
-          {specialty}
-        </span>
-        <div className="flex items-center gap-[6px]">
-          <span className="flex items-center gap-[6px] text-[14px] lg:text-[16px] font-semibold text-headingColor">
-            <img src={starIcon} alt="" className="w-4 h-4" />
-            {avgRating}
-          </span>
-          <span className="text-[14px] lg:text-[16px] font-normal text-textColor">
-            {totalRating} Ratings
-          </span>
-        </div>
-      </div>
-      <div className="mt-[18px] lg:mt-5 flex items-center justify-between">
-        <div>
-          <h3 className="text-[16px] lg:text-[18px] font-semibold text-headingColor">
-            +{totalPatients} Patients
-          </h3>
-          <p className="text-[14px] font-normal text-textColor">At {hospital}</p>
-        </div>
+      <p className="mt-2 text-[14px] lg:text-[16px] font-semibold text-headingColor">{qualifications}</p>
+      <p className="mt-2 text-[14px] text-textColor">{role}</p>
+      <p className="mt-4 text-[15px] leading-7 text-textColor">{bio}</p>
+      {links?.length > 0 && (
+        <ul className="mt-4 space-y-2">
+          {links.map(({ text, href }) => (
+            <li key={href}>
+              <a className="text-primaryColor underline text-sm" href={href} target="_blank" rel="noopener noreferrer">{text}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!isProfile && (
         <Link
-          to="/doctors"
-          className="w-[44px] h-[44px] rounded-full border border-solid border-[#181A1E] mt-3 lg:mt-0 mx-auto flex items-center justify-center group hover:bg-primaryColor hover:border-none"
+          to="/OurDoctors"
+          className="mt-5 inline-flex items-center gap-2 font-semibold text-primaryColor"
         >
-          <BsArrowRight className="group-hover:text-white w-6 h-5" />
+          Meet our doctors <BsArrowRight aria-hidden="true" />
         </Link>
-      </div>
-    </div>
+      )}
+    </article>
   );
 };
 

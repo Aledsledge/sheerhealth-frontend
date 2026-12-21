@@ -29,7 +29,7 @@ const socialLinks = [
 ];
 const QuickLinks01 = [
   {
-    path: '/home',
+    path: '/',
     display: 'Home',
   },
   {
@@ -52,7 +52,7 @@ const QuickLinks01 = [
 
 const QuickLinks02 = [
   {
-    path: 'OurDoctors',
+    path: '/OurDoctors',
     display: 'Find a Doctor',
   },
   {
@@ -69,7 +69,7 @@ const QuickLinks02 = [
 const QuickLinks03 = [
   {
     path: '/Location',
-    display: '6-12 1st Cross DV block rt nagar Bengaluru 560032, Karnataka',
+    display: '6-12, 1st Cross Rd, Kauser Nagar, Akamma Block, RT Nagar, Bengaluru, Karnataka 560032',
   },
   
   {
@@ -101,7 +101,7 @@ const Footer = () => {
             <AnimatedLogo src={logo} alt="" heightPx={85} />
           </Link>
           <p className='text-[16px] leading-7 font-[400] text-textColor mt-4'>
-             We Help Patients Live a Healthy Quality Life</p>
+             Integrated healthcare in RT Nagar, Bengaluru.</p>
           <div className="flex items-center gap-3 mt-4">
             {socialLinks.map((link, index) => <Link to={link.path} key={index}
               className='w-9 h-9 border border-solid border-[#181A1E] rounded-full flex items-center justify-center group hover:bg-primaryColor hover:border-none'>{link.icon}</Link>)}

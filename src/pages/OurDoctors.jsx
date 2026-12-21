@@ -6,12 +6,11 @@ const OurDoctors = () => {
     <section>
       <div className="container">
       <div className="lg:w-[470px] mx-auto">
-          <h2 className='heading text-center'>
+          <h1 className='heading text-center'>
 
-            Our Great Doctors
-          </h2>
-          <p className='text_para text-center'> World-class care for everyone. Our health system offers unmatched,
-            expert health care.</p>
+            Meet the Sheer Health Co-founders
+          </h1>
+          <p className='text_para text-center'> Sheer Health was founded by two doctors trained in internal medicine. Our integrated approach in RT Nagar, Bengaluru combines conventional medical assessment, lifestyle and functional health with Traditional Chinese Medicine (TCM).</p>
         </div>
         <DoctorList/>
 

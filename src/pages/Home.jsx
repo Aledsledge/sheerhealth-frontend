@@ -36,10 +36,10 @@ const Home = () => {
         <div className="lg:w-[470px] mx-auto">
           <h2 className='heading text-center'>
 
-            Providing The Best Medical Services
+            Integrated Healthcare in RT Nagar, Bengaluru
           </h2>
           <p className='text_para text-center'> 
-          World class care for everyone. Our health system offers unmatched expert health care.</p>
+          Sheer Health combines conventional medical assessment with a personalised, holistic approach informed by lifestyle, functional health and Traditional Chinese Medicine (TCM).</p>
         </div>
 
         <div className="grid grid-cols-1 md:grod-cols-2  lg:grid-cols-3 gap-5 lg:gap-[30px] mt-[30px] lg:mt-[55px]">
@@ -53,7 +53,7 @@ const Home = () => {
                 Find a Doctor</h2>
               <p className='text-[16px] leading-7 text-headingColor font-[400] mt-4 text-center'>
 
-              World class care for everyone. Our health system offers unmatched expert health care. From the lab to the clinic
+              Meet the Sheer Health co-founders and explore their internal medicine training and clinical research.
               </p>
               <Link to='/OurDoctors' className='w-[44px] h-[44px] rounded-full border border-solid border-[#181A1E]  mt-30px] mx-auto flex items-center
                justify-center group hover:bg-primaryColor hover:border-none'>
@@ -71,7 +71,7 @@ const Home = () => {
               <h2 className='text-[26px] leading-9 text-headingColor font-[700] text-center'>
                 Find a Location</h2>
               <p className='text-[16px] leading-7 text-headingColor font-[400] mt-4 text-center'>
-              World class care for everyone. Our health system offers unmatched expert health care. From the lab to the clinic
+              Visit our clinic in RT Nagar, Bengaluru, near Hebbal, North Bangalore.
               </p>
               <Link to='/Location' className='w-[44px] h-[44px] rounded-full border border-solid border-[#181A1E]  mt-30px] mx-auto flex items-center
                justify-center group hover:bg-primaryColor hover:border-none'>
@@ -89,7 +89,7 @@ const Home = () => {
               <h2 className='text-[26px] leading-9 text-headingColor font-[700] text-center'>
                 Book An Appointment</h2>
               <p className='text-[16px] leading-7 text-headingColor font-[400] mt-4 text-center'>
-              World class care for everyone. Our health system offers unmatched expert health care. From the lab to the clinic
+              Contact Sheer Health to arrange an integrated health consultation.
               </p>
               <Link to='/Appoinment' className='w-[44px] h-[44px] rounded-full border border-solid border-[#181A1E]  mt-30px] mx-auto flex items-center
                justify-center group hover:bg-primaryColor hover:border-none'>
@@ -113,7 +113,7 @@ const Home = () => {
       <div className="container">
         <div className="xl:w-[470px] mx-auto">
           <h2 className='heading text-center'>Our Medical Services</h2>
-          <p className='text_para text-center'> World class care for everyone. Our health system offers</p>
+          <p className='text_para text-center'> Explore internal medicine consultations, acupuncture, rehabilitation, preventive care and lifestyle-focused health services.</p>
         </div>
         <ServiceList />
       </div>
@@ -189,10 +189,10 @@ const Home = () => {
       <div className="lg:w-[470px] mx-auto">
           <h2 className='heading text-center'>
 
-            Our Doctors
+            Our Medical Co-founders
           </h2>
           <p className='text_para text-center'> 
-          World class care for everyone. Our health system offers unmatched expert health care.</p>
+          Meet Dr. Shi Meiyan (MBBS, MD Internal Medicine, PhD Oncology) and Dr. Mohammed Furkaan (MBBS, MD Internal Medicine).</p>
         </div>
         <DoctorList/>
 

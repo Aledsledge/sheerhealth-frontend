@@ -7,7 +7,7 @@ const DoctorCard = ({ doctor }) => {
   const isProfile = pathname.toLowerCase() === '/ourdoctors';
 
   return (
-    <article id={slug} className="p-3 lg:p-5 bg-white items-center justify-center shadow-md rounded-lg scroll-mt-28">
+    <article id={slug} className="flex flex-col p-3 lg:p-5 bg-white shadow-md rounded-lg scroll-mt-28">
       <img src={photo} className="w-full rounded-lg" alt={name + ' — Sheer Health co-founder'} loading="lazy" />
       <h2 className="text-[18px] lg:text-[26px] font-semibold text-headingColor mt-3 lg:mt-5">
         {name}
@@ -27,7 +27,7 @@ const DoctorCard = ({ doctor }) => {
       {!isProfile && (
         <Link
           to="/OurDoctors"
-          className="mt-5 inline-flex items-center gap-2 font-semibold text-primaryColor"
+          className="mt-auto pt-5 inline-flex self-start items-center gap-2 font-semibold text-primaryColor"
         >
           Meet our doctors <BsArrowRight aria-hidden="true" />
         </Link>

@@ -74,18 +74,22 @@ const QuickLinks03 = [
   
   {
 
+    href: 'tel:+918050863265',
     display: 'Phone No: +91 8050863265',
   },
   {
 
+    href: 'mailto:sheerhealthh@gmail.com',
     display: 'Email: sheerhealthh@gmail.com',
   },
   {
 
+    href: 'mailto:drfurkaan@sheerhealth.in',
     display: 'Email: drfurkaan@sheerhealth.in',
   },
   {
 
+    href: 'mailto:drshimeiyan@sheerhealth.in',
     display: 'Email: drshimeiyan@sheerhealth.in',
   },
 
@@ -127,8 +131,15 @@ const Footer = () => {
           <h2 className='text-[20px] leading-[30px] font-[700] mb-8 text-headingColor'>Address
           </h2>
           <ul>
-            {QuickLinks03.map((item, index) => <li key={index} className='mb-4'><Link to={item.path}
-              className='text-[16px] leading-7 font-[400] text-textColor' >{item.display} </Link></li>)}
+            {QuickLinks03.map((item, index) => (
+              <li key={index} className='mb-4'>
+                {item.href ? (
+                  <a href={item.href} className='text-[16px] leading-7 font-[400] text-textColor break-words'>{item.display}</a>
+                ) : (
+                  <Link to={item.path} className='text-[16px] leading-7 font-[400] text-textColor'>{item.display}</Link>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
